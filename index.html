@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یدک‌کار | فروشگاه لوازم یدکی خودرو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1d1f;
+    --ink-soft:#3a3b3e;
+    --paper:#eeece4;
+    --paper-2:#e0dccf;
+    --paper-3:#d3ccba;
+    --steel:#3c5468;
+    --steel-dark:#1e2d38;
+    --steel-mid:#2b4150;
+    --safety:#d6491f;
+    --safety-dark:#b23a17;
+    --safety-light:#f0672f;
+    --line:#1c1d1f26;
+    --ok:#3c6b4f;
+    --shadow-sm: 0 1px 2px rgba(28,29,31,0.06), 0 1px 1px rgba(28,29,31,0.04);
+    --shadow-md: 0 4px 14px rgba(28,29,31,0.10), 0 2px 4px rgba(28,29,31,0.06);
+    --shadow-lg: 0 20px 40px rgba(28,29,31,0.16), 0 6px 12px rgba(28,29,31,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono', monospace; direction:ltr; display:inline-block;}
+  ::selection{background:var(--safety); color:#fff;}
+
+  .blueprint{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(214,73,31,0.10), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(60,84,104,0.35), transparent 50%),
+      linear-gradient(180deg, var(--steel-dark), #16222b 80%);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+      radial-gradient(circle at 15% 20%, rgba(214,73,31,0.10), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(60,84,104,0.35), transparent 50%),
+      linear-gradient(180deg, var(--steel-dark), #16222b 80%);
+    background-size: 30px 30px, 30px 30px, auto, auto, auto;
+    color:#eef1f2;
+    position:relative;
+  }
+
+  header.topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    border-bottom:1px solid var(--line);
+    background:rgba(238,236,228,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    position:sticky; top:0; z-index:50;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand{
+    font-weight:800; font-size:22px; letter-spacing:0.2px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .gear{
+    width:34px; height:34px; border-radius:50%;
+    background: linear-gradient(150deg, var(--ink-soft), var(--ink));
+    color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; font-weight:800;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), var(--shadow-sm);
+    animation: spin-slow 14s linear infinite;
+  }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+  .cart-btn{
+    display:flex; align-items:center; gap:10px;
+    background:linear-gradient(155deg, var(--ink-soft), var(--ink));
+    color:var(--paper);
+    padding:11px 18px; border-radius:8px;
+    border:none; cursor:pointer; font-family:inherit; font-weight:600; font-size:14px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cart-btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .cart-btn:active{ transform:translateY(0); }
+  .cart-count{
+    background:var(--safety); color:#fff; border-radius:50%;
+    width:21px; height:21px; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800;
+    box-shadow:0 0 0 3px rgba(214,73,31,0.18);
+  }
+
+  .hero{ padding:72px 24px 84px; position:relative; overflow:hidden; }
+  .hero-inner{max-width:1000px; margin:0 auto; text-align:center; position:relative; z-index:2;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; direction:ltr;
+    font-size:12.5px; letter-spacing:2.5px; color:#b9cdd8; text-transform:uppercase;
+    border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.04);
+    display:inline-block; padding:6px 16px; margin-bottom:26px; border-radius:100px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 6vw, 60px); font-weight:800; line-height:1.18; margin-bottom:20px;
+    text-shadow:0 2px 24px rgba(0,0,0,0.25);
+    background: linear-gradient(180deg, #ffffff, #d8e3e9);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{ font-size:18px; color:#c7d3d9; max-width:560px; margin:0 auto 34px; }
+  .hero-cta{ display:inline-flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .btn-primary{
+    background:linear-gradient(155deg, var(--safety-light), var(--safety-dark));
+    color:#fff; border:none; padding:15px 30px; font-weight:700; font-size:15px; border-radius:8px;
+    cursor:pointer; font-family:inherit;
+    box-shadow: 0 8px 20px rgba(214,73,31,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(214,73,31,0.45), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
+  .btn-ghost{
+    background:rgba(255,255,255,0.04); color:#eef1f2; border:1.5px solid rgba(255,255,255,0.28);
+    padding:13px 28px; font-weight:600; font-size:15px; border-radius:8px;
+    cursor:pointer; font-family:inherit; backdrop-filter:blur(4px);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.10); transform:translateY(-2px); }
+  .part-tag{
+    position:absolute; font-family:'JetBrains Mono',monospace; font-size:12px;
+    color:#8ba6b3; direction:ltr; border:1px dashed rgba(255,255,255,0.25); padding:4px 10px;
+    border-radius:4px; backdrop-filter:blur(2px);
+  }
+
+  .section{max-width:1120px; margin:0 auto; padding:70px 24px;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:32px; border-bottom:2px solid var(--ink); padding-bottom:16px;}
+  .section-head h2{font-size:30px; font-weight:800; letter-spacing:-0.3px;}
+  .section-head .idx{font-family:'JetBrains Mono',monospace; direction:ltr; color:#00000055; font-size:13px;}
+
+  .drawers{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:16px; }
+  .drawer{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
+    padding:22px 14px; text-align:center; cursor:pointer;
+    transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease, background .18s ease;
+    position:relative; box-shadow:var(--shadow-sm);
+  }
+  .drawer:hover{ transform:translateY(-5px); background:var(--paper); box-shadow:var(--shadow-md); }
+  .drawer .icon{font-size:32px; margin-bottom:12px; display:block; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.12));}
+  .drawer .name{font-weight:700; font-size:14px;}
+  .drawer.active{
+    background:linear-gradient(155deg, var(--safety-light), var(--safety-dark));
+    color:#fff; border-color:transparent; box-shadow:0 10px 22px rgba(214,73,31,0.32);
+  }
+
+  .catalog{ display:grid; grid-template-columns:repeat(auto-fill, minmax(235px,1fr)); gap:20px; }
+  .part-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:18px; position:relative; box-shadow:var(--shadow-sm);
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease;
+  }
+  .part-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+  .part-card .badge{
+    position:absolute; top:-11px; right:14px;
+    background:linear-gradient(155deg, var(--steel), var(--steel-mid));
+    color:#fff; font-size:11px; font-weight:700; padding:4px 12px;
+    font-family:'JetBrains Mono',monospace; border-radius:100px; box-shadow:var(--shadow-sm);
+  }
+  .part-card .glyph{
+    font-size:40px; text-align:center; padding:22px 0;
+    background:linear-gradient(155deg, var(--paper-2), var(--paper-3));
+    margin-bottom:14px; border-radius:10px; box-shadow:inset 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .part-card h3{font-size:15.5px; font-weight:700; margin-bottom:5px;}
+  .part-card .pn{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:#00000077;
+    direction:ltr; text-align:left; margin-bottom:10px;
+  }
+  .part-card .compat{font-size:12.5px; color:#00000094; margin-bottom:12px;}
+  .part-card .bottom{display:flex; align-items:center; justify-content:space-between; margin-top:14px;}
+  .price{font-weight:800; font-size:17px; font-family:'JetBrains Mono',monospace; direction:ltr; color:var(--ink);}
+  .price .toman{font-family:'Vazirmatn'; font-size:11px; font-weight:500; color:#00000090;}
+  .add-btn{
+    background:linear-gradient(155deg, var(--ink-soft), var(--ink));
+    color:var(--paper); border:none; padding:9px 16px;
+    font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; border-radius:8px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .add-btn:hover{ background:linear-gradient(155deg, var(--safety-light), var(--safety-dark)); transform:translateY(-2px); box-shadow:0 6px 14px rgba(214,73,31,0.3); }
+  .stock{font-size:11.5px; color:var(--ok); font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:5px;}
+  .stock::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--ok); display:inline-block;}
+
+  .trust{ background:var(--ink); display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .trust-item{ padding:30px 20px; text-align:center; border-left:1px solid rgba(255,255,255,0.08); transition:background .2s ease; }
+  .trust-item:hover{ background:rgba(255,255,255,0.03); }
+  .trust-item .n{font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700; color:var(--safety-light); direction:ltr;}
+  .trust-item .l{font-size:13px; color:#c9c6bd; margin-top:6px; letter-spacing:0.2px;}
+
+  footer{ background:var(--paper-2); border-top:1px solid var(--line); padding:34px 24px; text-align:center; font-size:13px; color:#00000090; }
+
+  .overlay{ position:fixed; inset:0; background:rgba(15,18,20,0.5); backdrop-filter:blur(2px); display:none; z-index:100; opacity:0; transition:opacity .25s ease; }
+  .overlay.open{display:block; opacity:1;}
+  .cart-panel{
+    position:fixed; top:0; left:0; height:100%; width:min(400px,92vw);
+    background:var(--paper); z-index:101; transform:translateX(-100%);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;
+    box-shadow:var(--shadow-lg);
+  }
+  .cart-panel.open{transform:translateX(0);}
+  .cart-head{ padding:20px 22px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .cart-head h3{font-size:18px; font-weight:800;}
+  .close-btn{
+    background:var(--paper-2); border:none; font-size:20px; cursor:pointer; color:var(--ink);
+    width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+  }
+  .close-btn:hover{ background:var(--paper-3); }
+  .cart-items{flex:1; overflow-y:auto; padding:16px 22px;}
+  .cart-line{ display:flex; gap:13px; padding:14px 0; border-bottom:1px solid var(--line); align-items:center; }
+  .cart-line .glyph-sm{
+    width:48px; height:48px; background:linear-gradient(155deg, var(--paper-2), var(--paper-3));
+    display:flex; align-items:center; justify-content:center; font-size:21px; flex-shrink:0; border-radius:10px;
+  }
+  .cart-line .info{flex:1;}
+  .cart-line .info h4{font-size:13.5px; font-weight:700;}
+  .cart-line .info .pn2{font-size:10.5px; color:#00000080; font-family:'JetBrains Mono',monospace; direction:ltr;}
+  .qty-ctrl{display:flex; align-items:center; gap:10px;}
+  .qty-ctrl button{
+    width:26px; height:26px; border:none; border-radius:6px;
+    background:var(--paper-2); cursor:pointer; font-weight:700; transition:background .15s ease;
+  }
+  .qty-ctrl button:hover{ background:var(--paper-3); }
+  .cart-foot{padding:20px 22px; border-top:1px solid var(--line); background:var(--paper-2);}
+  .cart-total{display:flex; justify-content:space-between; font-weight:800; font-size:16.5px; margin-bottom:16px;}
+  .empty-cart{text-align:center; padding:70px 20px; color:#00000080; font-size:14px;}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,18,20,0.55); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+    opacity:0; transition:opacity .2s ease;
+  }
+  .modal-overlay.open{display:flex; opacity:1;}
+  .modal{
+    background:var(--paper); border-radius:16px; max-width:440px; width:100%;
+    max-height:90vh; overflow-y:auto; padding:30px; box-shadow:var(--shadow-lg);
+    animation: pop-in .25s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes pop-in{ from{ opacity:0; transform:scale(0.96) translateY(8px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+  .modal h3{font-size:21px; font-weight:800; margin-bottom:6px;}
+  .modal .sub{font-size:13.5px; color:#00000085; margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:13px; font-weight:700; margin-bottom:7px;}
+  .field input{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); background:#fff;
+    font-family:inherit; font-size:14px; border-radius:9px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus{ outline:none; border-color:var(--safety); box-shadow:0 0 0 4px rgba(214,73,31,0.12); }
+  .modal .btn-primary{width:100%; margin-top:10px;}
+  .disclaimer{
+    background:#f7ecd9; border:1px solid #e8cfa0; border-radius:10px; padding:12px 14px;
+    font-size:12.5px; margin-top:18px; color:#6b4a1c;
+  }
+  .error-box{
+    background:#fbe4e0; border:1px solid #e5a89c; border-radius:10px; padding:12px 14px;
+    font-size:12.5px; margin-top:14px; color:#8a2c1a;
+  }
+  .success-icon{
+    width:60px; height:60px; border-radius:50%;
+    background:linear-gradient(155deg, #4a8563, var(--ok)); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 18px;
+    box-shadow:0 10px 22px rgba(60,107,79,0.3);
+  }
+  .order-code{
+    font-family:'JetBrains Mono',monospace; direction:ltr; text-align:center;
+    background:var(--paper-2); padding:12px; margin:18px 0; font-weight:700; letter-spacing:1.5px; border-radius:9px;
+  }
+
+  @media (max-width:640px){
+    .hero{padding:50px 18px 56px;}
+    .part-tag{display:none;}
+    .section{padding:50px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="gear">⚙</span> یدک‌کار</div>
+  <button class="cart-btn" onclick="toggleCart(true)">
+    سبد خرید <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero blueprint">
+  <span class="part-tag" style="top:70px; left:8%;">PN-20194 / OEM</span>
+  <span class="part-tag" style="bottom:40px; right:6%;">TOLERANCE ±0.02mm</span>
+  <div class="hero-inner">
+    <span class="eyebrow">Original &amp; OEM Auto Parts — تهران</span>
+    <h1>یدکی اصل، مستقیم از انبار<br>به زیر ماشین شما</h1>
+    <p>لنت، فیلتر، شمع، کمک‌فنر و بیش از ۲۰۰۰ قطعه اصل و تقویتی، با کد فنی دقیق و ارسال به سراسر کشور.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})">مشاهده کاتالوگ</button>
+      <button class="btn-ghost" onclick="document.getElementById('catSection').scrollIntoView({behavior:'smooth'})">جستجو با کد خودرو</button>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-item"><div class="n">+2000</div><div class="l">قطعه در انبار</div></div>
+  <div class="trust-item"><div class="n">۷۲h</div><div class="l">ارسال به سراسر کشور</div></div>
+  <div class="trust-item"><div class="n">100%</div><div class="l">ضمانت اصالت کالا</div></div>
+  <div class="trust-item"><div class="n">۷</div><div class="l">روز مهلت بازگشت کالا</div></div>
+</section>
+
+<section class="section" id="catSection">
+  <div class="section-head">
+    <h2>دسته‌بندی قطعات</h2>
+    <span class="idx">§ 01</span>
+  </div>
+  <div class="drawers" id="drawers"></div>
+</section>
+
+<section class="section" id="catalogSection">
+  <div class="section-head">
+    <h2>کاتالوگ محصولات</h2>
+    <span class="idx">§ 02</span>
+  </div>
+  <div class="catalog" id="catalog"></div>
+</section>
+
+<footer>
+  یدک‌کار — فروشگاه آنلاین لوازم یدکی خودرو · این یک نمونهٔ نمایشی از سایت است
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3>سبد خرید</h3>
+    <button class="close-btn" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-total"><span>جمع کل</span><span id="cartTotal" class="mono"></span></div>
+    <button class="btn-primary" style="width:100%" onclick="openCheckout()">ادامه و پرداخت</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal"></div>
+</div>
+
+<script>
+// ===== تنظیمات ربات تلگرام برای اطلاع‌رسانی سفارش‌ها =====
+const TG_BOT_TOKEN = '8712636769:AAFXmjHP9PD9n-oXjJ5D_E7I4C4c1L1AkMw';
+const TG_CHAT_ID = '7570798790';
+
+const PARTS = [
+  {id:1, cat:'engine', name:'شمع موتور NGK', pn:'NGK-BKR6E', compat:'پژو ۲۰۶ / ۴۰۵ / سمند', price:185000, glyph:'🔌', stock:'موجود'},
+  {id:2, cat:'engine', name:'فیلتر روغن اصلی', pn:'OF-1032', compat:'تیبا / کوییک / ساینا', price:95000, glyph:'🛢️', stock:'موجود'},
+  {id:3, cat:'engine', name:'تسمه تایم دوکو', pn:'DYCO-TB204', compat:'پژو ۴۰۵ / پارس', price:410000, glyph:'⚙️', stock:'موجود'},
+  {id:4, cat:'brake', name:'لنت ترمز جلو', pn:'BRK-F118', compat:'پراید / تیبا', price:265000, glyph:'🛑', stock:'موجود'},
+  {id:5, cat:'brake', name:'دیسک ترمز عقب', pn:'BRK-D522', compat:'سمند / دنا', price:780000, glyph:'⭕', stock:'۳ عدد باقی‌مانده'},
+  {id:6, cat:'brake', name:'لنت ترمز عقب', pn:'BRK-R118', compat:'پژو ۲۰۶', price:210000, glyph:'🛑', stock:'موجود'},
+  {id:7, cat:'suspension', name:'کمک فنر جلو', pn:'SUS-KF330', compat:'پژو ۴۰۵ / پارس', price:920000, glyph:'🔧', stock:'موجود'},
+  {id:8, cat:'suspension', name:'میل‌موجگیر', pn:'SUS-SB119', compat:'تیبا / ساینا', price:340000, glyph:'➰', stock:'موجود'},
+  {id:9, cat:'electrical', name:'باتری ۶۰ آمپر', pn:'BAT-60AH', compat:'اکثر خودروهای سواری', price:2450000, glyph:'🔋', stock:'موجود'},
+  {id:10, cat:'electrical', name:'دینام شارژ', pn:'ELE-DN220', compat:'پراید', price:1180000, glyph:'⚡', stock:'۲ عدد باقی‌مانده'},
+  {id:11, cat:'body', name:'آینه بغل راست', pn:'BDY-MR307', compat:'پژو ۲۰۶', price:520000, glyph:'🪞', stock:'موجود'},
+  {id:12, cat:'body', name:'چراغ جلو چپ', pn:'BDY-HL412', compat:'سمند LX', price:1350000, glyph:'💡', stock:'موجود'},
+];
+
+const CATS = [
+  {id:'all', name:'همه قطعات', icon:'📦'},
+  {id:'engine', name:'موتور', icon:'⚙️'},
+  {id:'brake', name:'ترمز', icon:'🛑'},
+  {id:'suspension', name:'تعلیق', icon:'🔧'},
+  {id:'electrical', name:'برق خودرو', icon:'🔋'},
+  {id:'body', name:'بدنه', icon:'🚗'},
+];
+
+let activeCat = 'all';
+let cart = {};
+
+function fmt(n){ return n.toLocaleString('en-US'); }
+
+function renderDrawers(){
+  const el = document.getElementById('drawers');
+  el.innerHTML = CATS.map(c => `
+    <div class="drawer ${activeCat===c.id?'active':''}" onclick="setCat('${c.id}')">
+      <span class="icon">${c.icon}</span>
+      <span class="name">${c.name}</span>
+    </div>
+  `).join('');
+}
+
+function setCat(id){
+  activeCat = id;
+  renderDrawers();
+  renderCatalog();
+}
+
+function renderCatalog(){
+  const el = document.getElementById('catalog');
+  const list = activeCat==='all' ? PARTS : PARTS.filter(p=>p.cat===activeCat);
+  el.innerHTML = list.map(p => `
+    <div class="part-card">
+      <span class="badge">${CATS.find(c=>c.id===p.cat).name}</span>
+      <div class="glyph">${p.glyph}</div>
+      <h3>${p.name}</h3>
+      <div class="pn">PN: ${p.pn}</div>
+      <div class="compat">سازگار با: ${p.compat}</div>
+      <div class="stock">${p.stock}</div>
+      <div class="bottom">
+        <span class="price">${fmt(p.price)}<span class="toman"> تومان</span></span>
+        <button class="add-btn" onclick="addToCart(${p.id})">افزودن</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  renderCart();
+  toggleCart(true);
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+
+function renderCart(){
+  const ids = Object.keys(cart);
+  const countEl = document.getElementById('cartCount');
+  const totalCount = ids.reduce((s,id)=>s+cart[id],0);
+  countEl.textContent = totalCount;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footEl = document.getElementById('cartFoot');
+
+  if(ids.length===0){
+    itemsEl.innerHTML = `<div class="empty-cart">سبد خرید شما خالی است<br>یه قطعه از کاتالوگ اضافه کنید</div>`;
+    footEl.style.display = 'none';
+    return;
+  }
+
+  let total = 0;
+  itemsEl.innerHTML = ids.map(id=>{
+    const p = PARTS.find(p=>p.id==id);
+    total += p.price * cart[id];
+    return `
+      <div class="cart-line">
+        <div class="glyph-sm">${p.glyph}</div>
+        <div class="info">
+          <h4>${p.name}</h4>
+          <div class="pn2">${p.pn}</div>
+        </div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(${p.id},-1)">−</button>
+          <span class="mono">${cart[id]}</span>
+          <button onclick="changeQty(${p.id},1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  footEl.style.display = 'block';
+  document.getElementById('cartTotal').textContent = fmt(total) + ' تومان';
+}
+
+function toggleCart(open){
+  document.getElementById('overlay').classList.toggle('open', open);
+  document.getElementById('cartPanel').classList.toggle('open', open);
+}
+
+function openCheckout(){
+  toggleCart(false);
+  const modal = document.getElementById('checkoutModal');
+  modal.innerHTML = `
+    <h3>تکمیل سفارش</h3>
+    <div class="sub">اطلاعات ارسال و پرداخت را وارد کنید</div>
+    <div class="field"><label>نام و نام خانوادگی</label><input id="fName" placeholder="مثلاً علی رضایی"></div>
+    <div class="field"><label>شماره موبایل</label><input id="fPhone" placeholder="09xxxxxxxxx"></div>
+    <div class="field"><label>آدرس تحویل</label><input id="fAddress" placeholder="شهر، خیابان، پلاک"></div>
+    <button class="btn-primary" id="payBtn" onclick="processPayment()">پرداخت و ثبت سفارش</button>
+    <div id="checkoutMsg"></div>
+    <div class="disclaimer">
+      ⚠ این یک نسخهٔ نمایشی است. پرداخت واقعی نیاز به اتصال به درگاه بانکی معتبر (مثل زرین‌پال یا آی‌دی‌پی) دارد. با این‌حال، جزئیات این سفارش برای شما (ادمین) در تلگرام ارسال می‌شود.
+    </div>
+  `;
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+
+function closeCheckout(){
+  document.getElementById('checkoutOverlay').classList.remove('open');
+}
+
+function buildOrderText(name, phone, address, code){
+  const ids = Object.keys(cart);
+  let total = 0;
+  let lines = ids.map(id=>{
+    const p = PARTS.find(p=>p.id==id);
+    const lineTotal = p.price * cart[id];
+    total += lineTotal;
+    return `• ${p.name} (${p.pn}) × ${cart[id]} = ${fmt(lineTotal)} تومان`;
+  }).join('\n');
+
+  return `🛒 سفارش جدید یدک‌کار
+کد سفارش: ${code}
+
+👤 نام: ${name}
+📱 موبایل: ${phone}
+📍 آدرس: ${address}
+
+قطعات:
+${lines}
+
+💰 جمع کل: ${fmt(total)} تومان`;
+}
+
+async function sendTelegramNotification(text){
+  const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
+  });
+  if(!res.ok){
+    throw new Error('Telegram API error: ' + res.status);
+  }
+  return res.json();
+}
+
+async function processPayment(){
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const address = document.getElementById('fAddress').value.trim();
+  const msgBox = document.getElementById('checkoutMsg');
+
+  if(!name || !phone){
+    msgBox.innerHTML = `<div class="error-box">لطفاً نام و شماره موبایل را وارد کنید</div>`;
+    return;
+  }
+
+  const payBtn = document.getElementById('payBtn');
+  payBtn.disabled = true;
+  payBtn.textContent = 'در حال ثبت سفارش...';
+  msgBox.innerHTML = '';
+
+  const code = 'YK-' + Math.floor(100000+Math.random()*899999);
+  const orderText = buildOrderText(name, phone, address || 'وارد نشده', code);
+
+  try{
+    await sendTelegramNotification(orderText);
+    showSuccess(code);
+  }catch(err){
+    payBtn.disabled = false;
+    payBtn.textContent = 'پرداخت و ثبت سفارش';
+    msgBox.innerHTML = `<div class="error-box">مشکلی در ارسال اطلاع‌رسانی پیش اومد. لطفاً دوباره امتحان کنید. (${err.message})</div>`;
+  }
+}
+
+function showSuccess(code){
+  const modal = document.getElementById('checkoutModal');
+  modal.innerHTML = `
+    <div class="success-icon">✓</div>
+    <h3 style="text-align:center;">سفارش شما ثبت شد</h3>
+    <div class="order-code">${code}</div>
+    <p style="font-size:13px; text-align:center; color:#00000099;">
+      این یک شبیه‌سازی از فرآیند پرداخت است. جزئیات سفارش برای ادمین در تلگرام ارسال شد.
+    </p>
+    <button class="btn-primary" onclick="closeCheckout(); cart={}; renderCart();">بستن</button>
+  `;
+}
+
+renderDrawers();
+renderCatalog();
+renderCart();
+</script>
+
+</body>
+</html>
